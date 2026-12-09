@@ -1,21 +1,25 @@
 # A Maleek Data App
 
-A VTU application for data, airtime, wallet funding, and bill payments.
+Express + PostgreSQL VTU application for authentication, wallets, Paystack bank funding, and MELE DATA readiness.
 
-## Security setup
+## Render environment variables
 
-Do not commit API secrets. Configure these in Render:
+Required:
 
 - `DATABASE_URL`
 - `JWT_SECRET`
 - `PAYSTACK_SECRET_KEY`
 - `PAYSTACK_PUBLIC_KEY`
 - `MELE_DATA_API_KEY`
-- `MELE_DATA_BASE_URL` — sandbox or live URL supplied in your MELE DATA dashboard
-- `MELE_DATA_AUTH_STYLE` — optional, `bearer` (default) or `api-key`
-- `APP_URL` — public Render URL
+- `MELE_DATA_BASE_URL`
+- `APP_URL`
 
-## Run
+Optional:
+
+- `CORS_ORIGIN`
+- `MELE_DATA_AUTH_STYLE=bearer` or `api-key`
+
+## Setup
 
 ```bash
 npm install
@@ -23,26 +27,16 @@ npm run migrate
 npm start
 ```
 
-## API routes
+## Paystack webhook
 
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `POST /api/auth/forgot-password`
-- `GET /api/wallet/balance`
-- `POST /api/wallet/fund/create-account`
-- `GET /api/wallet/transactions`
-- `POST /api/payments/paystack/webhook`
-- `GET /api/products/data`
-- `POST /api/purchases/data`
-- `POST /api/purchases/airtime`
-- `GET /api/purchases/:reference`
-
-## Paystack configuration
-
-Set the webhook URL in your Paystack dashboard to:
+Register this URL in the Paystack dashboard:
 
 ```text
-https://YOUR-RENDER-APP.onrender.com/api/payments/paystack/webhook
+https://YOUR-APP.onrender.com/api/payments/paystack/webhook
 ```
 
-The webhook endpoint verifies `x-paystack-signature` and processes `charge.success` once only.
+The endpoint validates `x-paystack-signature`, accepts `charge.success` in NGN, matches the customer to a wallet, and uses the Paystack reference as an idempotency key.
+
+## MELE DATA
+
+Do not enable purchases until the official MELE DATA sandbox endpoint and plan schema are confirmed. The API key must remain server-side only.
