@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A Maleek Data</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero"><span class="brand">A MALEEK DATA</span><h1>Buy Data • Airtime • Pay Bills</h1><p>Fast • Secure • Reliable</p></section>
+    <section id="auth" class="card"><h2>User Login</h2><form id="loginForm"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Login</button></form><p id="authMessage"></p></section>
+    <section id="dashboard" class="card hidden">
+      <h2>Welcome to A Maleek Data</h2><div class="balance"><span>My Wallet</span><strong id="balance">₦0.00</strong></div>
+      <div class="actions"><button id="fundButton">Add Money</button><button>Buy Data</button><button>Buy Airtime</button></div>
+      <pre id="account"></pre><h3>Recent Transactions</h3><div id="transactions"></div>
+    </section>
+  </main><script src="/app.js"></script>
+</body>
+</html>
